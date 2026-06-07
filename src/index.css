@@ -1,0 +1,77 @@
+@font-face {
+  font-family: 'Suisse Book';
+  src: url('/fonts/suisse/SuisseIntlTrial-Book.otf') format('opentype');
+  font-weight: 350; /* Book is bolder than light, lighter than regular */
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Suisse Intl';
+  src: url('/fonts/suisse/SuisseIntlTrial-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Suisse Intl';
+  src: url('/fonts/suisse/SuisseIntlTrial-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Suisse Intl';
+  src: url('/fonts/suisse/SuisseIntlTrial-Semibold.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Suisse Intl';
+  src: url('/fonts/suisse/SuisseIntlTrial-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Suisse Book", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Suisse Book", ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: #161523;
+  --color-secondary: #32304E;
+  --color-accent: #8784B8;
+  --color-highlight: #E3E0FF;
+  --color-muted: #E9E8F0;
+}
+
+:root {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+@layer base {
+  * {
+    font-family: "Suisse Book", ui-sans-serif, system-ui, sans-serif !important;
+  }
+
+  body {
+    @apply antialiased bg-black text-white selection:bg-highlight selection:text-primary;
+  }
+}
+
+@layer utilities {
+  .bg-grid-white {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(227, 224, 255, 0.3);
+  }
+
+  .glow-purple {
+    background: radial-gradient(circle at center, rgba(135, 132, 184, 0.15) 0%, transparent 70%);
+  }
+}
